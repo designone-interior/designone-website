@@ -26,7 +26,7 @@ function getServiceAccountFromFile(): {
   const serviceAccountPath =
     getEnv("FIREBASE_SERVICE_ACCOUNT_PATH") ?? getEnv("GOOGLE_APPLICATION_CREDENTIALS");
 
-  if (!serviceAccountPath) {
+  if (!serviceAccountPath || !fs.existsSync(serviceAccountPath)) {
     return null;
   }
 

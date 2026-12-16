@@ -6,14 +6,15 @@ const prisma = new PrismaClient();
 
 async function main() {
   // Create admin user
-  const adminPassword = "admin123"; // Default password
+  const adminEmail = process.env.ADMIN_EMAIL || "seed-admin@example.com";
+  const adminPassword = process.env.ADMIN_PASSWORD || "replace-me-seed-password";
   const hashedPassword = await bcrypt.hash(adminPassword, 10);
   
   await prisma.user.upsert({
-    where: { email: "admin@designone.com" },
+    where: { email: adminEmail },
     update: {},
     create: {
-      email: "admin@designone.com",
+      email: adminEmail,
       password: hashedPassword,
     },
   });
