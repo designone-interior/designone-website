@@ -1,4 +1,5 @@
 "use client";
+import { supabaseImageUrl } from "@/lib/supabase-images";
 
 import { motion, MotionConfig } from "framer-motion";
 import Image from "next/image";
@@ -25,7 +26,7 @@ export const ProjectCard = ({ title, category, image, slug, index, className }: 
         >
             <Link href={`/projects/${slug}`}>
                 <Image
-                    src={image}
+                    src={supabaseImageUrl(image)}
                     alt={title}
                     fill
                     className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"

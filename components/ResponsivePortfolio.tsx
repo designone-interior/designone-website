@@ -1,4 +1,5 @@
 "use client";
+import { supabaseImageUrl } from "@/lib/supabase-images";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -55,7 +56,7 @@ export function MobilePortfolioCarousel({ projects }: { projects: Project[] }) {
         {projects.map((project, index) => (
           <article key={project.id} className="v2-project-preview" aria-roledescription="slide" aria-label={`${index + 1} of ${projects.length}`}>
             <Link href={`/projects/${project.slug}`} className="v2-preview-photo" aria-label={`View ${project.title}`}>
-              <Image src={project.mainImage} alt={project.title} fill sizes="(max-width: 767px) calc(100vw - 32px), calc(100vw - 48px)" className="object-cover" />
+              <Image src={supabaseImageUrl(project.mainImage)} alt={project.title} fill sizes="(max-width: 767px) calc(100vw - 32px), calc(100vw - 48px)" className="object-cover" />
             </Link>
             <div className="v2-preview-copy">
               <p className="v2-eyebrow">{project.location} · {project.category}</p>

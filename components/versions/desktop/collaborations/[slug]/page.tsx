@@ -119,7 +119,7 @@ export default function CollaborationDetail() {
                 {/* Columns 2 & 3: Large Images */}
                 <div className="relative h-[500px] lg:h-screen w-full rounded-2xl overflow-hidden shadow-md my-2">
                     <Image
-                        src={firstImage}
+                        src={supabaseImageUrl(firstImage)}
                         alt={`${collab.name} showcase 1`}
                         fill
                         className="object-cover"
@@ -127,7 +127,7 @@ export default function CollaborationDetail() {
                 </div>
                 <div className="relative h-[500px] lg:h-screen w-full rounded-2xl overflow-hidden shadow-md my-2">
                     <Image
-                        src={secondImage}
+                        src={supabaseImageUrl(secondImage)}
                         alt={`${collab.name} showcase 2`}
                         fill
                         className="object-cover"

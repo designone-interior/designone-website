@@ -1,4 +1,5 @@
 "use client";
+import { supabaseImageUrl } from "@/lib/supabase-images";
 
 import { useEffect, useState } from "react";
 import { Container } from "@/components/versions/desktop/Container";
@@ -121,7 +122,7 @@ export default function Dashboard() {
               <div key={project.id} className="group bg-[#DFD6CD] border border-[#9A8E84]/20 overflow-hidden transition-all hover:shadow-lg">
                 <div className="relative h-64 w-full overflow-hidden">
                   <img
-                    src={project.mainImage}
+                    src={supabaseImageUrl(project.mainImage)}
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />

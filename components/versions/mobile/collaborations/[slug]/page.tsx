@@ -1,4 +1,5 @@
 "use client";
+import { supabaseImageUrl } from "@/lib/supabase-images";
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -89,7 +90,7 @@ export default function CollaborationDetail() {
                 {/* Columns 2 & 3: Large Images */}
                 <div className="v2-detail-gallery relative h-[500px] lg:h-screen w-full rounded-2xl overflow-hidden shadow-md my-2">
                     <Image
-                        src={firstImage}
+                        src={supabaseImageUrl(firstImage)}
                         alt={`${collab.name} showcase 1`}
                     fill
                     sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) calc(100vw - 48px), 33vw"
@@ -98,7 +99,7 @@ export default function CollaborationDetail() {
                 </div>
                 <div className="v2-detail-gallery relative h-[500px] lg:h-screen w-full rounded-2xl overflow-hidden shadow-md my-2">
                     <Image
-                        src={secondImage}
+                        src={supabaseImageUrl(secondImage)}
                         alt={`${collab.name} showcase 2`}
                     fill
                     sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) calc(100vw - 48px), 33vw"

@@ -1,4 +1,5 @@
 "use client";
+import { supabaseImageUrl } from "@/lib/supabase-images";
 
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
@@ -219,7 +220,7 @@ export default function EditProject() {
                         </div>
                         {block.content ? (
                           <div className="relative aspect-video w-full overflow-hidden bg-[#DFD6CD]/45">
-                            <img src={block.content} alt="Block" className="w-full h-full object-cover" />
+                            <img src={supabaseImageUrl(block.content)} alt="Block" className="w-full h-full object-cover" />
                             <button
                               type="button"
                               onClick={() => updateBlock(index, "")}
@@ -257,7 +258,7 @@ export default function EditProject() {
               <h2 className="text-[10px] uppercase tracking-widest text-[#9A8E84] border-b border-[#9A8E84]/20 pb-4">Thumbnail</h2>
               {mainImage ? (
                 <div className="relative aspect-square w-full overflow-hidden bg-[#DFD6CD]/45">
-                  <img src={mainImage} alt="Thumbnail" className="w-full h-full object-cover" />
+                  <img src={supabaseImageUrl(mainImage)} alt="Thumbnail" className="w-full h-full object-cover" />
                   <button
                     type="button"
                     onClick={() => setMainImage("")}

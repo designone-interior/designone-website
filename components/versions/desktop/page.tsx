@@ -186,7 +186,7 @@ function PortfolioCarousel({ projects }: { projects: Project[] }) {
             >
               {/* Background image */}
               <Image
-                src={project.mainImage}
+                src={supabaseImageUrl(project.mainImage)}
                 alt={project.title}
                 fill
                 className="object-cover"

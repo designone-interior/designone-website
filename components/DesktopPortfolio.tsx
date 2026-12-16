@@ -1,4 +1,5 @@
 "use client";
+import { supabaseImageUrl } from "@/lib/supabase-images";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -105,7 +106,7 @@ export default function PortfolioCarousel({ projects }: { projects: Project[] })
             >
               {/* Background image */}
               <Image
-                src={project.mainImage}
+                src={supabaseImageUrl(project.mainImage)}
                 alt={project.title}
                 fill
                 className="object-cover"

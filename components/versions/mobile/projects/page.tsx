@@ -1,4 +1,5 @@
 "use client";
+import { supabaseImageUrl } from "@/lib/supabase-images";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -44,7 +45,7 @@ function ProjectCard({
         {/* Image */}
         <div className="relative h-full w-full overflow-hidden">
           <Image
-            src={project.mainImage}
+            src={supabaseImageUrl(project.mainImage)}
             alt={project.title}
             fill
             sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) calc((100vw - 72px) / 2), 50vw"
@@ -252,7 +253,7 @@ export default function Projects() {
           {featured && (
             <div className="absolute inset-0 z-0">
               <Image
-                src={featured.mainImage}
+                src={supabaseImageUrl(featured.mainImage)}
                 alt={featured.title}
                     fill
                     sizes="100vw"

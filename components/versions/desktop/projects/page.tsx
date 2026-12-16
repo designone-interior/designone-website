@@ -101,7 +101,7 @@ function ProjectCard({
         {/* Image */}
         <div className="relative h-full w-full overflow-hidden">
           <Image
-            src={project.mainImage}
+            src={supabaseImageUrl(project.mainImage)}
             alt={project.title}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
@@ -310,7 +310,7 @@ export default function Projects() {
           {featured && (
             <div className="absolute inset-0 z-0">
               <Image
-                src={featured.mainImage}
+                src={supabaseImageUrl(featured.mainImage)}
                 alt={featured.title}
                 fill
                 className="object-cover"

@@ -1,4 +1,5 @@
 "use client";
+import { supabaseImageUrl } from "@/lib/supabase-images";
 
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -23,7 +24,7 @@ export default function RawCanvasSolutionsCarousel({ solutions }: { solutions: S
       }}>
         {solutions.map((card, index) => (
           <article key={card.title} className="v2-solution-card group" aria-roledescription="slide" aria-label={`${index + 1} of ${solutions.length}`}>
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#1E1712]"><Image src={card.image} alt={card.title} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) calc((100vw - 72px) / 2), 33vw" /><div className="absolute inset-0 bg-gradient-to-t from-[#1E1712]/80 via-transparent to-transparent" /></div>
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#1E1712]"><Image src={supabaseImageUrl(card.image)} alt={card.title} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) calc((100vw - 72px) / 2), 33vw" /><div className="absolute inset-0 bg-gradient-to-t from-[#1E1712]/80 via-transparent to-transparent" /></div>
             <h3 className="v2-solution-title">{card.title}</h3>
           </article>
         ))}

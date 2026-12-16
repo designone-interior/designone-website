@@ -1,4 +1,5 @@
 "use client";
+import { supabaseImageUrl } from "@/lib/supabase-images";
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -69,7 +70,7 @@ export default function ProjectDetail() {
             {/* Hero — full bleed with rich contrast gradient */}
             <div className="relative h-[80vh] w-full bg-[#1E1712]">
                 <Image
-                    src={project.mainImage}
+                    src={supabaseImageUrl(project.mainImage)}
                     alt={project.title}
                     fill
                     className="object-cover"
@@ -125,7 +126,7 @@ export default function ProjectDetail() {
                             {block.type === "IMAGE" ? (
                                 <div className="relative w-full aspect-[16/9] overflow-hidden rounded-2xl bg-[#1E1712] shadow-xl">
                                     <Image
-                                        src={block.content}
+                                        src={supabaseImageUrl(block.content)}
                                         alt={`${project.title} — ${index + 1}`}
                                         fill
                                         className="object-cover hover:scale-105 transition-transform duration-1000 ease-out"

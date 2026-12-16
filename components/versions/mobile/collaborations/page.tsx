@@ -1,4 +1,5 @@
 "use client";
+import { supabaseImageUrl } from "@/lib/supabase-images";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -100,7 +101,7 @@ export default function Collaborations() {
                                 style={{ height: "clamp(320px, 50vw, 600px)" }}
                             >
                                 <Image
-                                    src={collab.image}
+                                    src={supabaseImageUrl(collab.image)}
                                     alt={collab.name}
                     fill
                     sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) calc((100vw - 72px) / 2), 33vw"

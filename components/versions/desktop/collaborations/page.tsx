@@ -124,7 +124,7 @@ export default function Collaborations() {
                                 style={{ height: "clamp(320px, 50vw, 600px)" }}
                             >
                                 <Image
-                                    src={collab.image}
+                                    src={supabaseImageUrl(collab.image)}
                                     alt={collab.name}
                                     fill
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
